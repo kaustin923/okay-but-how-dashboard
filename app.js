@@ -382,6 +382,19 @@
   }
   const publicRepository = "https://raw.githubusercontent.com/kaustin923/okay-but-how-dashboard/";
   const channelId = "UCLbwaCjAvlOVcYvRpicZuLQ";
+  document.addEventListener("error", event => {
+    const photo = event.target;
+    if (!(photo instanceof HTMLImageElement)) return;
+    const path = photo.getAttribute("src") || "";
+    if (/^assets\/[a-z0-9_-]+\.(?:png|jpg)$/i.test(path) && !photo.dataset.triedBranch) {
+      photo.dataset.triedBranch = "true";
+      photo.src = publicRepository + "main/" + path;
+    } else if (photo.dataset.triedBranch && !photo.dataset.triedAvatar) {
+      photo.dataset.triedAvatar = "true";
+      photo.src = publicRepository + "main/assets/studio-avatar.png";
+    }
+  }, true);
+
   async function readJson(path) {
     const url = new URL(path, document.baseURI);
     url.searchParams.set("v", String(Date.now()));
