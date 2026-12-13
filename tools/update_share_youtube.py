@@ -62,25 +62,36 @@ def capture():
     return {"channelId":CHANNEL,"checkedAt":iso(checked),"observedAt":iso(observed),"videos":videos}
 
 
+def newest_source(previous, fresh):
+    if not previous:
+        return fresh
+    # Different YouTube caches can return older feed bodies to a later request.
+    # A successful check advances its own clock, while observed counts retain theirs.
+    source=max((previous, fresh),key=lambda s:(s["observedAt"],s["checkedAt"]))
+    return {**source,"checkedAt":max(previous["checkedAt"],fresh["checkedAt"])}
+
+
 def publish(data):
-    body=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode()
     with tempfile.TemporaryDirectory(prefix="okay-public-youtube-") as temp:
         def git(*args,stdin=None,check=True):
             return subprocess.run(["git","-c","core.hooksPath=/dev/null",*args],cwd=temp,input=stdin,
                 capture_output=True,check=check,env={**os.environ,"GIT_TERMINAL_PROMPT":"0"})
         git("init","--bare","--quiet")
-        blob=git("hash-object","-w","--stdin",stdin=body).stdout.decode().strip()
-        tree=git("mktree",stdin=f"100644 blob {blob}\tyoutube.json\n".encode()).stdout.decode().strip()
         for _ in range(3):
             parent=[]
+            previous=None
             if git("ls-remote",REMOTE,REF).stdout.strip():
                 git("fetch","--depth=1",REMOTE,REF)
                 tip=git("rev-parse","FETCH_HEAD").stdout.decode().strip()
                 previous=json.loads(git("show",tip+":youtube.json").stdout)
-                if previous["checkedAt"]>=data["checkedAt"]:
-                    print("Kept the newer public feed check.")
-                    return
                 parent=["-p",tip]
+            result=newest_source(previous,data)
+            if result==previous:
+                print("Kept the newer public feed check.")
+                return
+            body=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode()
+            blob=git("hash-object","-w","--stdin",stdin=body).stdout.decode().strip()
+            tree=git("mktree",stdin=f"100644 blob {blob}\tyoutube.json\n".encode()).stdout.decode().strip()
             revision=git("-c","user.name=Okay But How Studio","-c","user.email=165967420+kaustin923@users.noreply.github.com",
                 "commit-tree",tree,*parent,"-m","Check the public studio channel").stdout.decode().strip()
             if git("push","--quiet",REMOTE,revision+":"+REF,check=False).returncode==0:
@@ -93,8 +104,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path)
     parser.add_argument("--publish",action="store_true")
+    parser.add_argument("--merge", nargs=2, type=Path, metavar=("PREVIOUS", "FRESH"), help="Merge two published channel checks.")
     args=parser.parse_args()
     if not args.out and not args.publish: parser.error("Choose --out or --publish.")
-    snapshot=capture()
+    snapshot=newest_source(*(json.loads(p.read_text()) for p in args.merge)) if args.merge else capture()
     if args.out: args.out.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n")
     if args.publish: publish(snapshot)

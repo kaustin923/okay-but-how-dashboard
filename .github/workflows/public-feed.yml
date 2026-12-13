@@ -29,8 +29,8 @@ jobs:
           git config user.email "165967420+kaustin923@users.noreply.github.com"
           for attempt in 1 2 3; do
             git pull --rebase origin live-data
-            if ! python3 -c 'import json; exit(json.load(open("../public-check.json"))["checkedAt"] <= json.load(open("youtube.json"))["checkedAt"])'; then exit 0; fi
-            cp ../public-check.json youtube.json
+            python3 ../tools/update_share_youtube.py --merge youtube.json ../public-check.json --out youtube.json
+            if git diff --quiet -- youtube.json; then exit 0; fi
             git add -- youtube.json
             git commit -m "Check the public studio channel"
             if git push origin HEAD:live-data; then exit 0; fi
