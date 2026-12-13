@@ -1,0 +1,39 @@
+name: Check the studio's public YouTube feed
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-youtube-feed
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: live-data
+          path: published
+      - name: Check the public channel
+        run: python3 tools/update_share_youtube.py --out public-check.json
+      - name: Save verified public counts
+        working-directory: published
+        run: |
+          git config user.name "Okay But How Studio"
+          git config user.email "165967420+kaustin923@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git pull --rebase origin live-data
+            if ! python3 -c 'import json; exit(json.load(open("../public-check.json"))["checkedAt"] <= json.load(open("youtube.json"))["checkedAt"])'; then exit 0; fi
+            cp ../public-check.json youtube.json
+            git add -- youtube.json
+            git commit -m "Check the public studio channel"
+            if git push origin HEAD:live-data; then exit 0; fi
+            git reset --hard HEAD~1
+          done
+          exit 1
