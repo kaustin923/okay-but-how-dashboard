@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222822" />
+    <meta
+      name="description"
+      content="Watch released Okay But How? films and follow their audience across channels."
+    />
+    <title>Film dashboard · Okay But How?</title>
+    <link rel="icon" href="assets/studio-avatar.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap mast-inner">
+        <a
+          class="wordmark"
+          href="#overview"
+          aria-label="Okay But How? Overview"
+        >
+          <img src="assets/studio-avatar.png" width="46" height="46" alt="" />
+          <span
+            ><strong>Okay But How?</strong><small>Film dashboard</small></span
+          >
+        </a>
+        <nav aria-label="Dashboard">
+          <a href="#overview" data-tab="overview" aria-current="page"
+            >Overview</a
+          ><a href="#posts" data-tab="posts">Posts</a
+          ><a href="#channels" data-tab="channels">Channels</a>
+        </nav>
+        <button class="refresh" type="button" id="refresh">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 5v6h-6" />
+            <path d="M19.3 10A7.6 7.6 0 1 0 18 17.3" />
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </header>
+    <div class="wrap subbar">
+      <span>Okay But How? releases</span><span id="as-of"></span>
+    </div>
+    <div
+      class="wrap feedback"
+      role="status"
+      aria-live="polite"
+      id="feedback"
+    ></div>
+    <main class="wrap" id="main" tabindex="-1" aria-busy="true">
+      <p class="empty">Loading the film dashboard…</p>
+    </main>
+    <footer class="wrap footer">
+      <span>Okay But How?</span>
+      <div id="foot-links"></div>
+    </footer>
+    <dialog id="film-dialog" aria-labelledby="film-heading">
+      <div id="dialog-body"></div>
+    </dialog>
+    <noscript
+      >Enable JavaScript to load the released films and their public post
+      counts.</noscript
+    >
+  </body>
+</html>
