@@ -17,6 +17,8 @@
     sort: "new",
     chart: "views",
     loading: false,
+    native: null,
+    feed: null,
   };
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) =>
@@ -359,7 +361,7 @@
     $("#main").innerHTML = { overview, posts, channels }[state.page]();
     if (state.page === "posts") $("#post-list").innerHTML = postRows();
     $("#as-of").textContent = state.snapshot.asOf
-      ? "Data checked " + date(state.snapshot.asOf)
+      ? "Latest reading " + date(state.snapshot.asOf)
       : "";
     $("#foot-links").innerHTML = Object.entries(state.snapshot.channels)
       .map(
@@ -378,48 +380,115 @@
     el.textContent = text;
     el.classList.toggle("error", error);
   }
+  const publicRepository = "https://raw.githubusercontent.com/kaustin923/okay-but-how-dashboard/";
+  const channelId = "UCLbwaCjAvlOVcYvRpicZuLQ";
+  async function readJson(path) {
+    const url = new URL(path, document.baseURI);
+    url.searchParams.set("v", String(Date.now()));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8500);
+    try {
+      const response = await fetch(url, { cache: "no-store", credentials: "omit", signal: controller.signal });
+      if (!response.ok) throw Error("Public data unavailable");
+      return await response.json();
+    } finally { clearTimeout(timeout); }
+  }
+  function cleanFeed(raw) {
+    if (raw?.channelId !== channelId || !Array.isArray(raw.videos) || !raw.videos.length ||
+        raw.videos.length > 15 || epoch(raw.checkedAt) === null ||
+        epoch(raw.observedAt) === null || epoch(raw.observedAt) > epoch(raw.checkedAt)) throw Error("Invalid channel feed");
+    const seen = new Set();
+    for (const v of raw.videos) {
+      if (!v || !/^[A-Za-z0-9_-]{11}$/.test(v.id) || seen.has(v.id) || typeof v.title !== "string" ||
+          !v.title.trim() || epoch(v.publishedAt) === null || epoch(v.publishedAt) > epoch(raw.checkedAt) ||
+          !(v.views === null || (Number.isSafeInteger(v.views) && v.views >= 0))) throw Error("Invalid public video");
+      seen.add(v.id);
+    }
+    return raw;
+  }
+  function combined(base, feed) {
+    const channels = { youtube: "https://www.youtube.com/@okaybuthowstudio", ...base?.channels };
+    const films = (base?.films || []).map(f => ({ ...f }));
+    const posts = (base?.posts || []).map(p => ({ ...p }));
+    const lookup = new Map(posts.map(p => [p.url, p]));
+    if (feed) for (const video of feed.videos) {
+      const url = "https://www.youtube.com/shorts/" + video.id;
+      let post = lookup.get(url);
+      if (!post) {
+        const filmId = "yt-" + video.id;
+        films.push({ id: filmId, title: video.title, thumbnail: "assets/studio-avatar.png" });
+        post = { filmId, platform: "youtube", url, publishedAt: video.publishedAt,
+          views: null, viewsApproximate: false, viewsObservedAt: null, likes: null, likesObservedAt: null };
+        posts.push(post);
+      }
+      if (video.views !== null && (post.views === null || epoch(feed.observedAt) > (epoch(post.viewsObservedAt) ?? 0))) {
+        post.views = video.views; post.viewsApproximate = false; post.viewsObservedAt = feed.observedAt;
+      }
+    }
+    const latest = [base?.asOf, feed?.observedAt].filter(Boolean).sort((a,b) => epoch(b)-epoch(a))[0];
+    return { asOf: latest, films, posts, channels };
+  }
+  function channelTime(platform) {
+    const times = state.snapshot.posts.filter(p => p.platform === platform)
+      .flatMap(p => [p.views == null ? null : p.viewsObservedAt, p.likes == null ? null : p.likesObservedAt]).filter(Boolean);
+    return times.sort((a,b) => epoch(b)-epoch(a))[0];
+  }
   async function refresh(manual = false) {
     if (state.loading) return;
     state.loading = true;
-    $("#refresh").disabled = true;
+    const button = $("#refresh");
+    button.disabled = true;
+    button.querySelector("span").textContent = "Checking…";
     $("#main").setAttribute("aria-busy", "true");
-    if (manual) feedback("Checking for a newer snapshot…");
+    if (manual) feedback("Checking the latest published readings…");
     try {
-      const url = new URL("./data.json", document.baseURI);
-      url.searchParams.set("v", String(Date.now()));
-      const response = await fetch(url, {
-        cache: "no-store",
-        credentials: "omit",
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw Error("Could not load data");
-      const before = state.snapshot?.asOf,
-        snapshot = cleanSnapshot(await response.json());
-      state.snapshot = snapshot;
+      const before = state.snapshot && JSON.stringify(state.snapshot.posts);
+      const [branch, feed, fallback] = await Promise.allSettled([
+        readJson(publicRepository + "main/data.json").then(cleanSnapshot),
+        readJson(publicRepository + "live-data/youtube.json").then(cleanFeed),
+        readJson("./data.json").then(cleanSnapshot),
+      ]);
+      const candidates = [state.native, branch.value, fallback.value].filter(Boolean)
+        .sort((a,b) => (epoch(b.asOf) ?? 0) - (epoch(a.asOf) ?? 0));
+      state.native = candidates[0] || null;
+      if (state.native && candidates.length > 1) {
+        const latest = new Map(state.native.posts.map(p => [p.url,p]));
+        for (const older of candidates.slice(1)) for (const reading of older.posts) {
+          const current = latest.get(reading.url);
+          if (!current) continue;
+          for (const field of ["views","likes"]) {
+            const at = field + "ObservedAt";
+            if (reading[field] === null || (current[field] !== null && (epoch(reading[at]) ?? 0) <= (epoch(current[at]) ?? 0))) continue;
+            current[field]=reading[field]; current[at]=reading[at];
+            if (field === "views") current.viewsApproximate=reading.viewsApproximate;
+          }
+        }
+      }
+      if (feed.value && (!state.feed || epoch(feed.value.checkedAt) >= epoch(state.feed.checkedAt))) state.feed = feed.value;
+      if (!state.native && !state.feed) throw Error("No public readings");
+      state.snapshot = combined(state.native, state.feed);
       render();
-      feedback(
-        manual
-          ? before && before === snapshot.asOf
-            ? "This is the latest available snapshot."
-            : "Loaded the latest available snapshot."
-          : "",
-      );
+      const seen = state.feed ? "YouTube feed checked " + date(state.feed.checkedAt) + "." : "YouTube feed check unavailable.";
+      const native = ["instagram","tiktok"].map(p => networks[p] + " " + (channelTime(p) ? date(channelTime(p)) : "unavailable")).join(" · ");
+      $("#source-times").textContent = seen + " Native readings: " + native + ".";
+      const partial = [];
+      if (branch.status === "rejected") partial.push("the latest native export");
+      if (feed.status === "rejected") partial.push("the latest YouTube feed check");
+      if (partial.length) feedback("Couldn’t retrieve " + partial.join(" or ") + ". Showing the available readings.", true);
+      else if (manual) feedback((before === JSON.stringify(state.snapshot.posts) ? "Counts are unchanged. " : "Updated the dashboard. ") +
+        "Checked GitHub’s current public readings at " + date(new Date().toISOString()) + ".");
+      else feedback("");
     } catch {
-      if (!state.snapshot)
-        $("#main").innerHTML =
-          '<p class="empty">The film dashboard couldn’t load. Use Refresh to try again.</p>';
-      feedback(
-        state.snapshot
-          ? "Couldn’t refresh. The last loaded snapshot is still shown."
-          : "Film data is unavailable.",
-        true,
-      );
+      if (!state.snapshot) $("#main").innerHTML = '<p class="empty">The film dashboard couldn’t load. Use Refresh to try again.</p>';
+      feedback(state.snapshot ? "Couldn’t refresh. The last loaded readings are still shown." : "Film data is unavailable.", true);
     } finally {
       state.loading = false;
-      $("#refresh").disabled = false;
+      button.disabled = false;
+      button.querySelector("span").textContent = "Refresh";
       $("#main").setAttribute("aria-busy", "false");
     }
   }
+
   $("#refresh").addEventListener("click", () => refresh(true));
   $(".skip").addEventListener("click", (e) => {
     e.preventDefault();

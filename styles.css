@@ -994,3 +994,6 @@ dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+.source-times:not(:empty){padding-top:8px;color:var(--muted);font-size:11px;line-height:1.45}
+.refresh:disabled{opacity:.72;cursor:progress}
