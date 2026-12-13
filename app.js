@@ -395,16 +395,24 @@
     }
   }, true);
 
-  async function readJson(path) {
+  async function readJson(path, accept = "application/json") {
     const url = new URL(path, document.baseURI);
     url.searchParams.set("v", String(Date.now()));
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8500);
     try {
-      const response = await fetch(url, { cache: "no-store", credentials: "omit", signal: controller.signal });
+      const response = await fetch(url, { cache: "no-store", credentials: "omit", headers: { Accept: accept }, signal: controller.signal });
       if (!response.ok) throw Error("Public data unavailable");
       return await response.json();
     } finally { clearTimeout(timeout); }
+  }
+  async function branchFile(ref, file, validate) {
+    const api = "https://api.github.com/repos/kaustin923/okay-but-how-dashboard/contents/" + file + "?ref=" + ref;
+    try {
+      return { data: validate(await readJson(api, "application/vnd.github.raw+json")), mirror: false };
+    } catch {
+      return { data: validate(await readJson(publicRepository + ref + "/" + file)), mirror: true };
+    }
   }
   function cleanFeed(raw) {
     if (raw?.channelId !== channelId || !Array.isArray(raw.videos) || !raw.videos.length ||
@@ -457,11 +465,11 @@
     try {
       const before = state.snapshot && JSON.stringify(state.snapshot.posts);
       const [branch, feed, fallback] = await Promise.allSettled([
-        readJson(publicRepository + "main/data.json").then(cleanSnapshot),
-        readJson(publicRepository + "live-data/youtube.json").then(cleanFeed),
+        branchFile("main", "data.json", cleanSnapshot),
+        branchFile("live-data", "youtube.json", cleanFeed),
         readJson("./data.json").then(cleanSnapshot),
       ]);
-      const candidates = [state.native, branch.value, fallback.value].filter(Boolean)
+      const candidates = [state.native, branch.value?.data, fallback.value].filter(Boolean)
         .sort((a,b) => (epoch(b.asOf) ?? 0) - (epoch(a.asOf) ?? 0));
       state.native = candidates[0] || null;
       if (state.native && candidates.length > 1) {
@@ -477,7 +485,8 @@
           }
         }
       }
-      if (feed.value && (!state.feed || epoch(feed.value.checkedAt) >= epoch(state.feed.checkedAt))) state.feed = feed.value;
+      const incomingFeed = feed.value?.data;
+      if (incomingFeed && (!state.feed || epoch(incomingFeed.checkedAt) >= epoch(state.feed.checkedAt))) state.feed = incomingFeed;
       if (!state.native && !state.feed) throw Error("No public readings");
       state.snapshot = combined(state.native, state.feed);
       render();
@@ -488,6 +497,7 @@
       if (branch.status === "rejected") partial.push("the latest native export");
       if (feed.status === "rejected") partial.push("the latest YouTube feed check");
       if (partial.length) feedback("Couldn’t retrieve " + partial.join(" or ") + ". Showing the available readings.", true);
+      else if (branch.value?.mirror || feed.value?.mirror) feedback("The direct GitHub check is unavailable. Showing public mirror readings, which can lag the source.");
       else if (manual) feedback((before === JSON.stringify(state.snapshot.posts) ? "Counts are unchanged. " : "Updated the dashboard. ") +
         "Checked GitHub’s current public readings at " + date(new Date().toISOString()) + ".");
       else feedback("");
