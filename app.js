@@ -119,13 +119,19 @@
       films.set(row.id, { id: row.id, title: row.title.trim(), thumbnail });
     }
     const seen = new Set(),
-      posts = [];
+      posts = [],
+      capturedAt = epoch(raw.asOf);
     for (const row of raw.posts) {
       if (
         !row ||
         !films.has(row.filmId) ||
         !Object.hasOwn(networks, row.platform)
       )
+        continue;
+      if (row.status && !["live", "published", "public"].includes(row.status))
+        continue;
+      const releasedAt = epoch(row.publishedAt);
+      if (releasedAt !== null && capturedAt !== null && releasedAt > capturedAt)
         continue;
       const url = publicUrl(row.platform, row.url);
       if (!url || seen.has(url)) continue;
