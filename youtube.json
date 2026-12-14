@@ -1,49 +1,61 @@
 {
   "channelId": "UCLbwaCjAvlOVcYvRpicZuLQ",
-  "checkedAt": "2026-12-14T00:59:57Z",
-  "observedAt": "2026-12-14T00:59:57Z",
+  "checkedAt": "2026-12-14T09:12:50Z",
+  "observedAt": "2026-12-14T09:12:50Z",
   "videos": [
+    {
+      "id": "YUHaE9XLXUM",
+      "title": "A Snowy Owl’s Tracker Turned Up in a Tree Three Years Later",
+      "publishedAt": "2026-12-14T03:00:08Z",
+      "views": 1143
+    },
+    {
+      "id": "O8eb3Z-GFBw",
+      "title": "A Century After Bentley Saved the Snowflakes, His Photos Needed Saving",
+      "publishedAt": "2026-12-14T01:30:27Z",
+      "views": 1312
+    },
     {
       "id": "PyVEe3n5Nwg",
       "title": "He Beat His Dad at the Giant Lantern Festival. Now It’s a Rematch.",
       "publishedAt": "2026-12-13T22:30:07Z",
-      "views": 1
+      "views": 13
     },
     {
       "id": "JbymPHtspok",
       "title": "How a $15 Fart Toy Started a Christmas Workshop",
       "publishedAt": "2026-12-13T21:00:33Z",
-      "views": 6
+      "views": 19
     },
     {
       "id": "HA3n32I-5eo",
       "title": "The Nutcracker’s Christmas Tree Got Stuck Before Curtain",
       "publishedAt": "2026-12-13T19:30:30Z",
-      "views": 5
+      "views": 7
     },
     {
       "id": "Mz9JVhGb5wo",
       "title": "Bergen’s Gingerbread City Was Smashed. Her Replacement Kit Was Broken, Too.",
       "publishedAt": "2026-12-13T18:00:16Z",
-      "views": 1132
+      "views": 1167
     },
     {
       "id": "UyC4CLEJzIQ",
       "title": "Flying Santa Dropped Her Christmas Doll on a Boulder",
       "publishedAt": "2026-12-13T16:30:23Z",
-      "views": 1101
+      "views": 1112
     },
     {
       "id": "SpewT3wXXVY",
       "title": "Her First Trip to NYC Was to See the Tree From Her Yard",
       "publishedAt": "2026-12-13T15:00:22Z",
-      "views": 1200
+      "views": 1318
     },
     {
       "id": "nFYsK6ZyZmM",
       "title": "What Holds Up Sweden’s Ice Hotel After the Steel Comes Out?",
       "publishedAt": "2026-12-12T01:23:06Z",
-      "views": 1345
+      "views": 1356
     }
   ]
 }
