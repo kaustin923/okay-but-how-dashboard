@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14T00:08:12.539Z",
+  "asOf": "2026-12-14T00:59:54Z",
   "films": [
     {
       "id": "bergen",
@@ -10,11 +10,6 @@
       "id": "doll",
       "title": "The Doll That Fell from the Sky",
       "thumbnail": "assets/doll.jpg"
-    },
-    {
-      "id": "george",
-      "title": "One in Six Thousand",
-      "thumbnail": "assets/george.jpg"
     },
     {
       "id": "hotel",
@@ -108,39 +103,6 @@
       "viewsObservedAt": "2026-12-13T23:14:39.000Z",
       "likes": 19,
       "likesObservedAt": "2026-12-13T23:13:24.000Z"
-    },
-    {
-      "filmId": "george",
-      "platform": "instagram",
-      "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg6HtD7pd0_/",
-      "publishedAt": "2026-12-14T00:04:49.000Z",
-      "views": null,
-      "viewsApproximate": false,
-      "viewsObservedAt": null,
-      "likes": null,
-      "likesObservedAt": null
-    },
-    {
-      "filmId": "george",
-      "platform": "tiktok",
-      "url": "https://www.tiktok.com/@okay.but.how8/video/7718943437327781133",
-      "publishedAt": "2026-12-14T00:02:48.000Z",
-      "views": null,
-      "viewsApproximate": false,
-      "viewsObservedAt": null,
-      "likes": null,
-      "likesObservedAt": null
-    },
-    {
-      "filmId": "george",
-      "platform": "youtube",
-      "url": "https://www.youtube.com/shorts/lOKloNaLAIk",
-      "publishedAt": "2026-12-14T00:00:19.000Z",
-      "views": null,
-      "viewsApproximate": false,
-      "viewsObservedAt": null,
-      "likes": null,
-      "likesObservedAt": null
     },
     {
       "filmId": "hotel",
