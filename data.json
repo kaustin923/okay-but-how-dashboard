@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14T03:17:00.087Z",
+  "asOf": "2026-12-14T14:05:05.864Z",
   "films": [
     {
       "id": "bergen",
@@ -37,6 +37,11 @@
       "thumbnail": "assets/owl.jpg"
     },
     {
+      "id": "rink",
+      "title": "How Do Rinks Keep the Ice Smooth?",
+      "thumbnail": "assets/rink.jpg"
+    },
+    {
       "id": "snow",
       "title": "Saving a Snowflake Twice",
       "thumbnail": "assets/snow.jpg"
@@ -53,229 +58,240 @@
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg5fDuaOYtS/",
       "publishedAt": "2026-12-13T18:10:28.000Z",
-      "views": 687,
+      "views": 1517,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 10,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 21,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "bergen",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718851822970031391",
       "publishedAt": "2026-12-13T18:07:00.000Z",
-      "views": 129,
+      "views": 159,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 2,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 3,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "bergen",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/Mz9JVhGb5wo",
       "publishedAt": "2026-12-13T18:00:16.000Z",
-      "views": 1162,
+      "views": 1170,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": 25,
-      "likesObservedAt": "2026-12-13T23:13:23.000Z"
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "doll",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg5ULygiHd5/",
       "publishedAt": "2026-12-13T16:33:19.000Z",
-      "views": 1222,
+      "views": 1578,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 53,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 67,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "doll",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718827064828202253",
       "publishedAt": "2026-12-13T16:31:00.000Z",
-      "views": 337,
+      "views": 474,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 14,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 23,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "doll",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/UyC4CLEJzIQ",
       "publishedAt": "2026-12-13T16:30:23.000Z",
-      "views": 1112,
+      "views": 1116,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 19,
-      "likesObservedAt": "2026-12-13T23:13:24.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 20,
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "hotel",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg1Hlo-yVu2/",
       "publishedAt": "2026-12-12T01:26:00.000Z",
-      "views": 1560,
+      "views": 1562,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": 21,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "hotel",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718803557251599630",
       "publishedAt": "2026-12-13T15:00:00.000Z",
-      "views": 191,
+      "views": 218,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 5,
-      "likesObservedAt": "2026-12-13T23:13:26.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 9,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "hotel",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/nFYsK6ZyZmM",
       "publishedAt": "2026-12-12T01:23:06.000Z",
-      "views": 1356,
+      "views": 1358,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": 21,
-      "likesObservedAt": "2026-12-13T23:13:27.000Z"
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "lantern",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg59NwOhGNH/",
       "publishedAt": "2026-12-13T22:32:23.000Z",
-      "views": 808,
+      "views": 1336,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 7,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 28,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "lantern",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718919716558949645",
       "publishedAt": "2026-12-13T22:30:00.000Z",
-      "views": 8,
+      "views": 26,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
       "likes": 1,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "lantern",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/PyVEe3n5Nwg",
       "publishedAt": "2026-12-13T22:30:07.000Z",
-      "views": 7,
+      "views": 30,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 0,
-      "likesObservedAt": "2026-12-13T23:13:19.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 1,
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "max",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg5zEMkqmj_/",
       "publishedAt": "2026-12-13T21:02:42.000Z",
-      "views": 1934,
+      "views": 1958,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 55,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 58,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "max",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718896968814071054",
       "publishedAt": "2026-12-13T21:02:00.000Z",
-      "views": 128,
+      "views": 659,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 4,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 29,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "max",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/JbymPHtspok",
       "publishedAt": "2026-12-13T21:00:33.000Z",
-      "views": 12,
+      "views": 23,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": 1,
-      "likesObservedAt": "2026-12-13T23:13:20.000Z"
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "nutcracker",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg5oqolhdy1/",
       "publishedAt": "2026-12-13T19:33:00.000Z",
-      "views": 2200,
+      "views": 2246,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 54,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 55,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "nutcracker",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718873448331726094",
       "publishedAt": "2026-12-13T19:31:24.000Z",
-      "views": 966,
+      "views": 1144,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 59,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 67,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "nutcracker",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/HA3n32I-5eo",
       "publishedAt": "2026-12-13T19:30:30.000Z",
-      "views": 7,
+      "views": 8,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": 1,
-      "likesObservedAt": "2026-12-13T23:13:22.000Z"
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "owl",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg6cPyJqO7t/",
       "publishedAt": "2026-12-14T03:02:30.000Z",
-      "views": null,
+      "views": 1601,
       "viewsApproximate": false,
-      "viewsObservedAt": null,
-      "likes": 0,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 18,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "owl",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718989602052230414",
       "publishedAt": "2026-12-14T03:02:00.000Z",
-      "views": 0,
+      "views": 4,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 0,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
+      "likes": 1,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "owl",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/YUHaE9XLXUM",
       "publishedAt": "2026-12-14T03:00:08.000Z",
-      "views": 66,
+      "views": 1298,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 22,
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
+    },
+    {
+      "filmId": "rink",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/shorts/YiRkohyxjvc",
+      "publishedAt": "2026-12-14T14:00:14.000Z",
+      "views": 0,
+      "viewsApproximate": false,
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
       "likes": null,
       "likesObservedAt": null
     },
@@ -284,44 +300,44 @@
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg6RyKWRY8c/",
       "publishedAt": "2026-12-14T01:31:08.000Z",
-      "views": 1999,
+      "views": 3852,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 51,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 77,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "snow",
       "platform": "tiktok",
       "url": "https://www.tiktok.com/@okay.but.how8/video/7718966088603667725",
       "publishedAt": "2026-12-14T01:30:00.000Z",
-      "views": 1,
+      "views": 2,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
+      "viewsObservedAt": "2026-12-14T13:58:56.000Z",
       "likes": 1,
-      "likesObservedAt": "2026-12-14T03:14:52.000Z"
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "snow",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/O8eb3Z-GFBw",
       "publishedAt": "2026-12-14T01:30:27.000Z",
-      "views": 383,
+      "views": 1368,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": null,
-      "likesObservedAt": null
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 45,
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     },
     {
       "filmId": "tree",
       "platform": "instagram",
       "url": "https://www.instagram.com/okaybuthowstudio/reel/Dg5Nq3dB-KK/",
       "publishedAt": "2026-12-13T15:35:00.000Z",
-      "views": 1647,
+      "views": 1660,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:15:35.000Z",
-      "likes": 78,
-      "likesObservedAt": "2026-12-14T03:15:35.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 80,
+      "likesObservedAt": "2026-12-14T14:04:11.000Z"
     },
     {
       "filmId": "tree",
@@ -330,20 +346,20 @@
       "publishedAt": "2026-12-13T15:35:00.000Z",
       "views": 31700,
       "viewsApproximate": true,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 41,
-      "likesObservedAt": "2026-12-13T23:13:25.000Z"
+      "viewsObservedAt": "2026-12-14T13:57:21.402Z",
+      "likes": 55,
+      "likesObservedAt": "2026-12-14T13:58:56.000Z"
     },
     {
       "filmId": "tree",
       "platform": "youtube",
       "url": "https://www.youtube.com/shorts/SpewT3wXXVY",
       "publishedAt": "2026-12-13T15:00:22.000Z",
-      "views": 1227,
+      "views": 1334,
       "viewsApproximate": false,
-      "viewsObservedAt": "2026-12-14T03:14:52.000Z",
-      "likes": 46,
-      "likesObservedAt": "2026-12-13T23:13:26.000Z"
+      "viewsObservedAt": "2026-12-14T14:04:11.000Z",
+      "likes": 47,
+      "likesObservedAt": "2026-12-14T13:59:00.000Z"
     }
   ],
   "channels": {
