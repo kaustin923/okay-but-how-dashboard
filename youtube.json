@@ -1,37 +1,49 @@
 {
   "channelId": "UCLbwaCjAvlOVcYvRpicZuLQ",
-  "checkedAt": "2026-12-13T20:41:46Z",
-  "observedAt": "2026-12-13T20:41:46Z",
+  "checkedAt": "2026-12-14T00:59:57Z",
+  "observedAt": "2026-12-14T00:59:57Z",
   "videos": [
+    {
+      "id": "PyVEe3n5Nwg",
+      "title": "He Beat His Dad at the Giant Lantern Festival. Now It’s a Rematch.",
+      "publishedAt": "2026-12-13T22:30:07Z",
+      "views": 1
+    },
+    {
+      "id": "JbymPHtspok",
+      "title": "How a $15 Fart Toy Started a Christmas Workshop",
+      "publishedAt": "2026-12-13T21:00:33Z",
+      "views": 6
+    },
     {
       "id": "HA3n32I-5eo",
       "title": "The Nutcracker’s Christmas Tree Got Stuck Before Curtain",
       "publishedAt": "2026-12-13T19:30:30Z",
-      "views": 0
+      "views": 5
     },
     {
       "id": "Mz9JVhGb5wo",
       "title": "Bergen’s Gingerbread City Was Smashed. Her Replacement Kit Was Broken, Too.",
       "publishedAt": "2026-12-13T18:00:16Z",
-      "views": 610
+      "views": 1132
     },
     {
       "id": "UyC4CLEJzIQ",
       "title": "Flying Santa Dropped Her Christmas Doll on a Boulder",
       "publishedAt": "2026-12-13T16:30:23Z",
-      "views": 874
+      "views": 1101
     },
     {
       "id": "SpewT3wXXVY",
       "title": "Her First Trip to NYC Was to See the Tree From Her Yard",
       "publishedAt": "2026-12-13T15:00:22Z",
-      "views": 1110
+      "views": 1200
     },
     {
       "id": "nFYsK6ZyZmM",
       "title": "What Holds Up Sweden’s Ice Hotel After the Steel Comes Out?",
       "publishedAt": "2026-12-12T01:23:06Z",
-      "views": 1330
+      "views": 1345
     }
   ]
 }
