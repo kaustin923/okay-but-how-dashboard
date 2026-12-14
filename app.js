@@ -469,7 +469,7 @@
         branchFile("live-data", "youtube.json", cleanFeed),
         readJson("./data.json").then(cleanSnapshot),
       ]);
-      const candidates = [state.native, branch.value?.data, fallback.value].filter(Boolean)
+      const candidates = [branch.value?.data, fallback.value, state.native].filter(Boolean)
         .sort((a,b) => (epoch(b.asOf) ?? 0) - (epoch(a.asOf) ?? 0));
       state.native = candidates[0] || null;
       if (state.native && candidates.length > 1) {
@@ -499,7 +499,7 @@
       if (partial.length) feedback("Couldn’t retrieve " + partial.join(" or ") + ". Showing the available readings.", true);
       else if (branch.value?.mirror || feed.value?.mirror) feedback("The direct GitHub check is unavailable. Showing public mirror readings, which can lag the source.");
       else if (manual) feedback((before === JSON.stringify(state.snapshot.posts) ? "Counts are unchanged. " : "Updated the dashboard. ") +
-        "Checked GitHub’s current public readings at " + date(new Date().toISOString()) + ".");
+        "Loaded the latest public export at " + date(new Date().toISOString()) + ". Instagram and TikTok measurement times are shown above.");
       else feedback("");
     } catch {
       if (!state.snapshot) $("#main").innerHTML = '<p class="empty">The film dashboard couldn’t load. Use Refresh to try again.</p>';
